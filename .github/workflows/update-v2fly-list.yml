@@ -26,19 +26,10 @@ jobs:
           sed -E 's/:@.*//; s/^domain:/DOMAIN-SUFFIX,/; s/^full:/DOMAIN,/; s/^keyword:/DOMAIN-KEYWORD,/; /^regexp:/d' domain-list-community/category-ru.txt > category-ru.list
           rm -rf domain-list-community
 
-      - name: v2fly database geoip list
-        run: |
-          git clone --depth 1 -b release https://github.com/v2fly/geoip.git
-
-      - name: conversion geoip list to shadowrocket format
-        run: |
-          sed -E '/:/ s/^/IP-CIDR6,/; /^[^I]/ s/^/IP-CIDR,/; s/$/,no-resolve/' geoip/text/ru.txt > geoip-ru.list
-          rm -rf geoip
-
       - name: save database
         run: |
           git config user.name "Bot"
           git config user.email "bot@github.com"
-          git add category-ads.list category-ru.list geoip-ru.list
+          git add category-ads.list category-ru.list
           git commit -m "update" || exit 0
           git push
